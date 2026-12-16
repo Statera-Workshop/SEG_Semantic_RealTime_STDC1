@@ -1,0 +1,11 @@
+{
+  "tag": "v1.0",
+  "assets": [
+    {
+      "file": "seg_stdc1_model.pth",
+      "run": "seg_stdc1",
+      "sha256": "ea3199e9378f6eaf7a38fced3328cbde860e09c2610082e24cfef8919a72a650",
+      "bytes": 34441378
+    }
+  ]
+}
