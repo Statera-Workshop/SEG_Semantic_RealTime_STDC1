@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| STDC-Seg | M01 perception.segmentation | supervised | from_scratch | pass | 0.698 mean over 2 seeds (range 0.696 - 0.700) |
+| STDC-Seg | M01 perception.segmentation | supervised | from_scratch | pass | 0.693 mean over 4 seeds (range 0.657 - 0.720) |
 
 ## Method
 
@@ -22,6 +22,8 @@ Paper: Fan et al., Rethinking BiSeNet for Real-time Semantic Segmentation, CVPR 
 |---|---|---|---|---|---|---|---|
 | seg_stdc1 | 777 | pass | mIoU37_FL36Seg | 0.696 | 0.475 -> 0.042 | 1.24 | miou36_objects=0.688, peak_vram_gb=4.900, params=8580240 |
 | seg_stdc1_s778 | 778 | pass | mIoU37_FL36Seg | 0.700 | 0.491 -> 0.043 | 1.24 | miou36_objects=0.691, peak_vram_gb=4.900, params=8580240 |
+| seg_stdc1_s779 | 779 | pass | mIoU37_FL36Seg | 0.657 | 0.492 -> 0.043 | 1.25 | miou36_objects=0.648, peak_vram_gb=4.900, params=8580240 |
+| seg_stdc1_s780 | 780 | pass | mIoU37_FL36Seg | 0.720 | 0.467 -> 0.042 | 1.25 | miou36_objects=0.713, peak_vram_gb=4.900, params=8580240 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
@@ -34,7 +36,7 @@ S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x 
 ## Reproduce
 
 ```bash
-git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948
+git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948   # FL36 generator + detector code
 export P2_ROOT=$PWD/p2 P2_OD_REPO=$PWD/od_repo   # FL36: generate with od_repo/data_processing_fl36.py into $P2_ROOT/datasets
 cd code && python data_prep.py fl36c && python data_prep.py semseg   # derived FL36-C / FL36_SemSeg
 python seg_train.py --model stdc1 --name seg_stdc1 --epochs 30
