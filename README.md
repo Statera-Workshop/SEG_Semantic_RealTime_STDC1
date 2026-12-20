@@ -2,13 +2,13 @@
 
 **Phase 2 item `STDC-Seg` - S-verification (works + converges on simple data) on FashionLetters36**
 
-Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Working Group. This repository is at the **S level**: one setting, no tuning, seed 777 (other seeds where listed). It shows that the method runs and converges on the controlled FL36 data; it is not a benchmark, and differences smaller than the seed spread below are not evidence. The detailed verification (D) is added later.
+Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Working Group. This repository is at the **S level**: one setting, no tuning, seed 777 (other seeds where listed). It shows that the method runs and converges on the controlled data named above; it is not a benchmark, and differences smaller than the seed spread below are not evidence. The detailed verification (D) is added later.
 
 ## Status
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| STDC-Seg | M01 perception.segmentation | supervised | from_scratch | pass | 0.693 mean over 4 seeds (range 0.657 - 0.720) |
+| STDC-Seg | M01 perception.segmentation | supervised | from_scratch | pass | 0.678 mean over 6 seeds (range 0.603 - 0.720) |
 
 ## Method
 
@@ -24,6 +24,8 @@ Paper: Fan et al., Rethinking BiSeNet for Real-time Semantic Segmentation, CVPR 
 | seg_stdc1_s778 | 778 | pass | mIoU37_FL36Seg | 0.700 | 0.491 -> 0.043 | 1.24 | miou36_objects=0.691, peak_vram_gb=4.900, params=8580240 |
 | seg_stdc1_s779 | 779 | pass | mIoU37_FL36Seg | 0.657 | 0.492 -> 0.043 | 1.25 | miou36_objects=0.648, peak_vram_gb=4.900, params=8580240 |
 | seg_stdc1_s780 | 780 | pass | mIoU37_FL36Seg | 0.720 | 0.467 -> 0.042 | 1.25 | miou36_objects=0.713, peak_vram_gb=4.900, params=8580240 |
+| seg_stdc1_s781 | 781 | pass | mIoU37_FL36Seg | 0.603 | 0.484 -> 0.042 | 1.24 | miou36_objects=0.592, peak_vram_gb=4.900, params=8580240 |
+| seg_stdc1_s782 | 782 | pass | mIoU37_FL36Seg | 0.691 | 0.475 -> 0.042 | 1.25 | miou36_objects=0.682, peak_vram_gb=4.900, params=8580240 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
@@ -47,5 +49,5 @@ Environment of the results: RTX 4070 Laptop 8 GB, Ubuntu, PyTorch 2.5.1 + CUDA 1
 ## Limitations
 
 - S level: one seed per row, no hyper-parameter search, short schedules (CenterNet 30 epochs; official 140).
-- FL36 is synthetic and controlled; nothing here is a robot, Jetson or driving-stack result.
+- The data are small and controlled; nothing here is a robot, Jetson or driving-stack result.
 - Laptop GPU numbers (time, memory) are for reference only.
