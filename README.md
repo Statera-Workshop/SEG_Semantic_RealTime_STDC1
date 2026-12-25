@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| STDC-Seg | M01 perception.segmentation | supervised | from_scratch | pass | 0.684 mean over 8 seeds (range 0.603 - 0.723) |
+| STDC-Seg | M01 perception.segmentation | supervised | from_scratch | pass | 0.684 mean over 10 seeds (range 0.603 - 0.723) |
 
 ## Method
 
@@ -28,6 +28,8 @@ Paper: Fan et al., Rethinking BiSeNet for Real-time Semantic Segmentation, CVPR 
 | seg_stdc1_s782 | 782 | pass | mIoU37_FL36Seg | 0.691 | 0.475 -> 0.042 | 1.25 | miou36_objects=0.682, peak_vram_gb=4.900, params=8580240 |
 | seg_stdc1_s783 | 783 | pass | mIoU37_FL36Seg | 0.678 | 0.483 -> 0.043 | 1.25 | miou36_objects=0.669, peak_vram_gb=4.900, params=8580240 |
 | seg_stdc1_s784 | 784 | pass | mIoU37_FL36Seg | 0.723 | 0.499 -> 0.043 | 1.25 | miou36_objects=0.715, peak_vram_gb=4.900, params=8580240 |
+| seg_stdc1_s785 | 785 | pass | mIoU37_FL36Seg | 0.709 | 0.496 -> 0.042 | 1.25 | miou36_objects=0.701, peak_vram_gb=4.900, params=8580240 |
+| seg_stdc1_s786 | 786 | pass | mIoU37_FL36Seg | 0.666 | 0.492 -> 0.041 | 1.25 | miou36_objects=0.657, peak_vram_gb=4.900, params=8580240 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
